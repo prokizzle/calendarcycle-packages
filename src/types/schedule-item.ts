@@ -42,7 +42,7 @@ export const scheduleItemSchema = z.object({
   id: z.string().uuid(),
   protocolId: z.string().uuid(),
   protocolVersion: z.number().int().positive(),
-  compoundName: z.string().min(1),
+  itemName: z.string().min(1),
   doseUnit: z.string().min(1), // "mg", "mcg", "ml", "IU", etc.
 
   // Frequency
@@ -76,7 +76,7 @@ export type ScheduleItem = z.infer<typeof scheduleItemSchema>;
 
 // Schema for Claude's parsed output
 export const parsedScheduleItemSchema = z.object({
-  compoundName: z.string(),
+  itemName: z.string(),
   doseUnit: z.string(),
   frequencyType: frequencyTypeSchema,
   specificDays: z.array(dayOfWeekSchema).nullable(),
