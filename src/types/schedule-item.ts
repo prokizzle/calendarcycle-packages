@@ -43,7 +43,7 @@ export const scheduleItemSchema = z.object({
   protocolId: z.string().uuid(),
   protocolVersion: z.number().int().positive(),
   compoundName: z.string().min(1),
-  doseUnit: z.string().min(1), // "mg", "mcg", "cc", "ml", etc.
+  doseUnit: z.string().min(1), // "mg", "mcg", "ml", "IU", etc.
 
   // Frequency
   frequencyType: frequencyTypeSchema,
@@ -70,7 +70,7 @@ export const scheduleItemSchema = z.object({
   rampStep: z.number().positive().nullable(),
   rampStepFrequency: rampStepFrequencySchema.nullable(),
   rampStepDays: z.number().int().positive().nullable(), // for every_x_days
-  rampThenReverse: z.boolean().nullable(), // pyramid back down
+  rampThenReverse: z.boolean().nullable(), // ramp back down after reaching end dose
 });
 export type ScheduleItem = z.infer<typeof scheduleItemSchema>;
 
